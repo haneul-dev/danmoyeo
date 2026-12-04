@@ -903,7 +903,9 @@ let splashT = null;
 const leaveSplash = () => { clearTimeout(splashT); if (location.hash.slice(1) === 'start' || !location.hash) location.hash = '#step-1'; };
 $('#splash').addEventListener('click', leaveSplash);
 window.addEventListener('hashchange', route);
-renderCats(); renderDeck(); renderTeam(); renderVote(); updateLikes(); route();
+renderCats(); renderDeck(); renderTeam(); renderVote(); updateLikes();
+if (location.hash !== '#start') history.replaceState(null, '', '#start');
+route();
 }
 </script>
 </body>
