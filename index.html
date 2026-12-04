@@ -271,6 +271,9 @@ main { padding: 0 20px; }
 .box { position: relative; }
 .input, .textarea, .select { width: 100%; height: 52px; padding: 0 16px; border: 1.5px solid transparent; border-radius: 12px; background: var(--card); font-size: 16px; transition: border-color .15s; }
 .card .input, .card .textarea, .card .select { background: var(--fill); }
+body.white, body.white .app, body.white .appbar { background: var(--card); }
+body.white .dock { background: linear-gradient(to top, #fff 70%, rgba(255, 255, 255, 0)); }
+body.white .steps i { background: var(--fill); }
 .textarea { height: auto; min-height: 128px; padding: 14px 16px 30px; resize: none; line-height: 1.55; }
 .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--ink); }
 .counter { position: absolute; right: 14px; bottom: 10px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; pointer-events: none; }
@@ -411,7 +414,7 @@ main { padding: 0 20px; }
     <header class="appbar"><a class="ib" href="#start" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><span></span><a class="skip" href="#home" data-finish>건너뛰기</a></header>
     <main class="view" style="gap: 24px;">
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
-      <div class="ob-head"><span class="ob-step">1 / 2</span><h1 class="ob-title">어떤 <em>분야</em>에<br>관심 있어요?</h1><p class="sub">고른 분야로 모집글을 추천하고 알림을 보내요.</p></div>
+      <div class="ob-head"><span class="ob-step">1 / 2</span><h1 class="ob-title" style="font-size: 24px; white-space: nowrap;">관심 <em>카테고리</em>를 선택해 주세요.</h1><p class="sub">고른 분야로 모집글을 추천하고 알림을 보내요.</p></div>
       <div class="card" style="gap: 18px; padding: 22px 20px 26px;"><div class="sec-head"><h2 class="h2">관심 분야</h2><span class="sub" id="obCount">0개 선택</span></div><ul class="cats" id="cats1"></ul></div>
       <p class="ob-note">나중에 마이페이지에서 언제든 바꿀 수 있어요.</p>
       <div class="dock"><a class="btn block" href="#step-2" id="next1">선택 완료</a></div>
@@ -947,6 +950,7 @@ function route() {
   if (!el) { name = 'home'; el = $('[data-view="home"]'); }
   $$('[data-view]').forEach((s) => { s.hidden = s !== el; });
   const bare = el.hasAttribute('data-bare');
+  document.body.classList.toggle('white', name === 'step' && (arg || '1') === '1');
   $('#nav').hidden = bare; $('#foot').hidden = name === 'start' || name === 'step'; $('#app').classList.toggle('with-nav', !bare);
   $$('#nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === el.dataset.nav)); $$('#nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
   if (name === 'post') renderPost(+arg);
