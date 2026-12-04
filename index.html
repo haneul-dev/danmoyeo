@@ -87,6 +87,9 @@ main { padding: 0 20px; }
 .chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none; }
 .card .chip { background: var(--fill); box-shadow: none; }
 .card .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.mine .field > span { color: var(--ink-2); font-size: 15px; }
+.mine .chip { height: 42px; padding: 0 18px; border-radius: 999px; font-size: 15px; }
+.mine .tag { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 700; }
 .seg3 { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; }
 .opt { height: 48px; border-radius: 12px; background: var(--fill); color: var(--sub); font-weight: 600; font-size: 15px; transition: background-color .15s, color .15s, box-shadow .15s; }
 .opt:hover { color: var(--ink); }
@@ -570,15 +573,18 @@ main { padding: 0 20px; }
     <header class="topbar"><span class="logo">마이</span></header>
     <main class="view" style="gap: 16px;">
       <div class="card" style="grid-template-columns: auto 1fr; align-items: center; gap: 14px;">
-        <span class="seat" style="width: 60px; height: 60px; margin: 0; background: var(--t-yellow);"><img src="assets/icons/bear.png" alt=""></span>
-        <span><b style="font-size: 19px;">단국곰</b><br><span class="sub" id="meSub">죽전캠퍼스 SW융합대학 3학년</span></span>
+        <span class="seat" style="width: 64px; height: 64px; margin: 0; border: 0; background: var(--blue-50);"><img src="assets/icons/bear.png" alt=""></span>
+        <span><b style="font-size: 20px;">단국곰</b><br><span class="sub" id="meSub">죽전캠퍼스 SW융합대학 3학년</span></span>
         <span class="tag green" style="grid-column: 1 / -1; justify-self: start;">학교 메일 인증 완료</span>
       </div>
-      <div class="card"><div class="sec-head"><h2 class="h2">관심 분야</h2><span class="sub" id="catCount"></span></div><ul class="cats" id="cats2" style="gap: 16px 6px;"></ul></div>
-      <div class="card">
-        <h2 class="h2">알림 키워드</h2>
-        <form id="kwForm" style="display: flex; gap: 8px;"><div class="box" style="flex: 1;"><input class="input has-counter" id="kwInput" maxlength="15" placeholder="예: 해커톤, 토익"><span class="counter" data-for="kwInput">0/15</span></div><button class="btn" style="height: 52px;" type="submit">추가</button></form>
-        <div class="chips wrap" id="kwList"><span class="tag blue">공모전</span><span class="tag blue">AI</span></div>
+      <div class="card mine" style="gap: 22px;">
+        <div class="field"><span>관심 분야</span><div class="chips wrap" id="meCats" role="group" aria-label="관심 분야"></div></div>
+        <div class="field"><span>할 수 있는 역할</span><div class="chips wrap" data-multi role="group" aria-label="할 수 있는 역할"><button class="chip" aria-pressed="false">기획</button><button class="chip" aria-pressed="true">개발</button><button class="chip" aria-pressed="true">디자인</button><button class="chip" aria-pressed="false">영상</button><button class="chip" aria-pressed="false">발표</button><button class="chip" aria-pressed="false">자료조사</button></div></div>
+        <form class="field" id="kwForm"><span>알림 키워드</span>
+          <div style="display: flex; gap: 8px;"><input class="input" id="kwInput" maxlength="15" placeholder="예: 해커톤, 토익" style="flex: 1;"><button class="btn" style="height: 52px; padding: 0 22px;" type="submit">추가</button></div>
+          <div class="chips wrap" id="kwList"><span class="tag blue">공모전</span><span class="tag blue">AI</span></div>
+        </form>
+        <label class="field"><span>앱 언어</span><select class="select"><option>한국어</option><option>English</option><option>Tiếng Việt</option><option>中文</option></select></label>
       </div>
       <div class="card" style="gap: 4px;">
         <a class="sec-head" href="#alerts" style="height: 48px;"><span style="font-weight: 600;">알림 설정</span><span class="sub">앱 알림, 학교 메일</span></a>
@@ -690,14 +696,12 @@ document.addEventListener('input', (e) => { const c = $(`.counter[data-for="${e.
 
 /* categories */
 function renderCats() {
-  ['#cats1', '#cats2'].forEach((sel) => {
-    $(sel).innerHTML = CATS.map(([n, ic]) => `<li><button class="cat" aria-pressed="${interests.includes(n)}" data-cat="${esc(n)}"><span><img src="${I(ic)}" alt=""></span>${esc(n)}</button></li>`).join('');
-  });
-  $('#catCount').textContent = `${interests.length}개 선택`;
+  $('#cats1').innerHTML = CATS.map(([n, ic]) => `<li><button class="cat" aria-pressed="${interests.includes(n)}" data-cat="${esc(n)}"><span><img src="${I(ic)}" alt=""></span>${esc(n)}</button></li>`).join('');
+  $('#meCats').innerHTML = CATS.map(([n]) => `<button class="chip" aria-pressed="${interests.includes(n)}" data-cat="${esc(n)}">${esc(n)}</button>`).join('');
   $('#next1').toggleAttribute('aria-disabled', !interests.length);
 }
 document.addEventListener('click', (e) => {
-  const c = e.target.closest('.cat'); if (!c) return;
+  const c = e.target.closest('.cat, #meCats .chip'); if (!c) return;
   const n = c.dataset.cat; interests = interests.includes(n) ? interests.filter((x) => x !== n) : [...interests, n];
   store.set('interests', interests); renderCats();
 });
@@ -866,7 +870,7 @@ $('#recBtn').addEventListener('click', () => {
 $('#moodForm').addEventListener('submit', (e) => { e.preventDefault(); toast('익명으로 보냈어요. 팀에는 평균만 보여요.'); });
 
 /* me, alerts */
-$('#kwForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#kwInput').value.trim(); if (!v) return; $('#kwList').insertAdjacentHTML('beforeend', `<span class="tag blue">${esc(v)}</span>`); $('#kwInput').value = ''; $('.counter[data-for="kwInput"]').textContent = '0/15'; toast(`"${v}" 모집글이 올라오면 알려 드릴게요.`); });
+$('#kwForm').addEventListener('submit', (e) => { e.preventDefault(); const v = $('#kwInput').value.trim(); if (!v) return; $('#kwList').insertAdjacentHTML('beforeend', `<span class="tag blue">${esc(v)}</span>`); $('#kwInput').value = ''; toast(`"${v}" 모집글이 올라오면 알려 드릴게요.`); });
 $('#readAll').addEventListener('click', () => { $('#alertList').hidden = true; $('#alertEmpty').hidden = false; $('#readAll').hidden = true; $('#bellDot').hidden = true; $('#bell').setAttribute('aria-label', '알림'); });
 
 /* routing */
