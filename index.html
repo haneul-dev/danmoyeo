@@ -236,12 +236,12 @@ main { padding: 0 20px; }
 .rchip img { width: 28px; height: 28px; }
 .rchip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .btn[aria-disabled="true"] { background: #B9C6DC; }
-.done { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 100dvh; padding: 0 24px 60px; text-align: center; cursor: pointer; }
-.done img { width: 128px; height: 128px; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
-.done h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.04em; animation: rise .5s ease-out .2s both; }
-.done p { animation: rise .5s ease-out .35s both; }
-.done .tagrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; animation: rise .5s ease-out .5s both; }
-.done .tag { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 14px; }
+.ob-done { display: grid; justify-items: center; align-content: center; gap: 12px; min-height: 100dvh; padding: 0 24px 60px; text-align: center; cursor: pointer; }
+.ob-done img { width: 128px; height: 128px; animation: pop .6s cubic-bezier(.2, 1.4, .4, 1) both; }
+.ob-done h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.04em; animation: rise .5s ease-out .2s both; }
+.ob-done p { animation: rise .5s ease-out .35s both; }
+.ob-done .tagrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; animation: rise .5s ease-out .5s both; }
+.ob-done .tag { height: 30px; padding: 0 12px; border-radius: 999px; font-size: 14px; }
 .wordmark { display: inline-flex; align-items: center; font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
 .wordmark .dan { color: var(--blue); }
 .wordmark .dot { display: inline-block; width: 0.2em; height: 0.2em; margin-left: 0.06em; align-self: flex-end; margin-bottom: 0.08em; border-radius: 999px; background: var(--blue); }
@@ -321,6 +321,13 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .recbar { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: var(--r-md); background: #FFF0F1; color: var(--red); font-weight: 700; font-size: 14px; }
 .recbar i { width: 8px; height: 8px; border-radius: 999px; background: var(--red); animation: pulse 1s infinite; }
 .recbar span { margin-left: auto; font-variant-numeric: tabular-nums; }
+.live { margin: 0; padding: 12px 14px; border-radius: 12px; background: var(--fill); color: var(--ink-2); font-size: 14px; line-height: 1.6; max-height: 140px; overflow-y: auto; }
+.live em { font-style: normal; color: var(--faint); }
+.paste { display: grid; gap: 10px; }
+.paste summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--blue); list-style: none; }
+.paste summary::-webkit-details-marker { display: none; }
+.paste[open] { gap: 10px; }
+.paste[open] summary { margin-bottom: 4px; }
 
 /* skeleton, empty */
 .skel { display: grid; gap: 10px; }
@@ -439,7 +446,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
   </section>
 
   <!-- 완료 -->
-  <section class="done" data-view="done" data-bare id="doneView">
+  <section class="ob-done" data-view="done" data-bare id="doneView">
     <img src="assets/icons/party.png" alt="">
     <h1>준비 끝!</h1>
     <p class="sub">고른 관심사로 <b style="color: var(--blue);">단국곰</b>님께 맞는 모집을 모아 뒀어요.</p>
@@ -534,7 +541,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
         <div style="display: flex; align-items: center; gap: 8px;"><span class="seat" style="width: 30px; height: 30px;"><img id="pAva" src="assets/icons/bear.png" alt=""></span><span class="sub" id="pAuthor"></span></div>
       </div>
       <div class="card">
-        <div class="lang" role="group" aria-label="보기 언어" id="lang"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="vi">Tiếng Việt</button></div>
+        <div class="lang" role="group" aria-label="보기 언어" id="lang"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="vi">Tiếng Việt</button><button aria-pressed="false" data-l="zh">中文</button></div>
         <p class="body-text" id="pBody"></p>
       </div>
       <div class="sec"><h3 class="h2">역할별 자리</h3><ul class="roles" id="pRoles"></ul><p class="why" id="pWhy"></p></div>
@@ -596,13 +603,18 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
       </div>
       <div class="card" aria-live="polite">
         <div class="sec-head"><h2 class="h2">회의록</h2><span class="sub" id="mDate">12월 5일 회의</span></div>
+        <p class="live" id="mLive" hidden></p>
         <div class="skel" id="mLoading" hidden><i></i><i></i><i></i></div>
         <div id="mBody" style="display: grid; gap: 14px;">
-          <p class="body-text" style="font-size: 15px;">1차 제출본은 팀원 매칭과 회의록 기능을 먼저 작동하게 만들고, 나머지는 기획서로 보여주기로 했어요.</p>
-          <ul class="bul"><li>주 과제는 ① 배움으로 제출</li><li>숏폼 첫 장면은 팀 투표로 정하기</li></ul>
+          <p class="body-text" style="font-size: 15px;" id="mSum">1차 제출본은 팀원 매칭과 회의록 기능을 먼저 작동하게 만들고, 나머지는 기획서로 보여주기로 했어요.</p>
+          <ul class="bul" id="mDec"><li>주 과제는 ① 배움으로 제출</li><li>숏폼 첫 장면은 팀 투표로 정하기</li></ul>
           <table class="todo"><thead><tr><th scope="col">할 일</th><th scope="col">담당</th><th scope="col">기한</th><th scope="col"><span class="sr">완료</span></th></tr></thead><tbody id="todo"></tbody></table>
           <p class="hint">AI가 잘못 정리한 내용은 눌러서 고칠 수 있어요.</p>
         </div>
+        <details class="paste"><summary>회의 내용 붙여 넣고 정리하기</summary>
+          <textarea class="textarea" id="mPaste" maxlength="6000" placeholder="녹음이 안 되는 환경이면 회의 메모나 카톡 대화를 붙여 넣어 주세요."></textarea>
+          <button type="button" class="btn soft block" id="mPasteBtn"><img src="assets/icons/sparkles.png" alt="">AI로 회의록 정리</button>
+        </details>
       </div>
       <div class="card">
         <div class="sec-head"><h2 class="h2">제출 체크리스트</h2><span class="tag dark" id="ddayTag">D-1</span></div>
@@ -680,6 +692,15 @@ const I = (n) => `assets/icons/${n}.png`;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const AI_URL = location.hostname.endsWith('github.io') ? 'https://danmoyeo.vercel.app/api/ai' : '/api/ai';
+async function ai(action, payload) {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action, ...payload }), signal: ctl.signal });
+    if (!r.ok) throw new Error(r.status); return await r.json();
+  } catch (e) { console.warn('AI 연결 실패', e); return null; } finally { clearTimeout(t); }
+}
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
 const toast = (m) => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 2400); };
 const store = { get(k, d) { try { const v = localStorage.getItem('moyeo.' + k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem('moyeo.' + k, JSON.stringify(v)); } catch {} } };
 const SVG = {
@@ -696,7 +717,7 @@ let liked = store.get('liked', []);
 const TYPE_ICON = { 공모전: 'trophy', 스터디: 'books', 프로젝트: 'laptop', 가볍게: 'shoe', 언어교환: 'globe' };
 
 const members = [{ name: '민준', icon: 'technologist' }, { name: '서연', icon: 'woman_artist' }, { name: '나', icon: 'bear' }, { name: '린', icon: 'woman_student' }];
-const todos = [
+let todos = [
   { t: '공지 모아보기 화면 구현', who: 0, due: '12/5', done: true }, { t: '회의록 기능 연결', who: 0, due: '12/6', done: false },
   { t: '숏폼 콘티와 촬영', who: 1, due: '12/6', done: true }, { t: '화면 디자인 다듬기', who: 1, due: '12/6', done: false },
   { t: '신청서 문제 인식 칸 작성', who: 2, due: '12/6', done: true }, { t: '설문 결과 정리', who: 2, due: '12/6', done: true }, { t: '숏폼 내레이션 녹음', who: 2, due: '12/6', done: false },
@@ -872,7 +893,16 @@ function renderPost(id) {
   renderRoles(); setLang('ko');
 }
 function renderRoles() { $('#pRoles').innerHTML = cur.roles.map(([r, s, ic]) => `<li class="role ${s}"><i>${s === 'open' ? '?' : `<img src="${I(s === 'mine' ? 'bear' : ic)}" alt="">`}</i>${esc(r)}${s === 'open' ? '<span class="sr"> 빈 자리</span>' : ''}</li>`).join(''); }
-function setLang(l) { $$('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l))); $('#pBody').textContent = cur.body[l]; }
+function setLang(l) {
+  $$('#lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
+  if (cur.body[l]) { $('#pBody').textContent = cur.body[l]; return; }
+  const p = cur; $('#pBody').textContent = 'AI가 번역하고 있어요...';
+  ai('translate', { text: p.body.ko, to: l }).then((r) => {
+    if (r && r.text) p.body[l] = r.text;
+    if (cur === p && $('#lang [aria-pressed="true"]').dataset.l === l) $('#pBody').textContent = p.body[l] || p.body.ko;
+    if (!r) toast('번역 서버에 연결하지 못해 원문을 보여 드려요.');
+  });
+}
 $('#lang').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setLang(b.dataset.l); });
 $('#applyForm').addEventListener('submit', (e) => {
   e.preventDefault(); const r = cur.roles.find((x) => x[1] === 'open'); if (r) { r[1] = 'mine'; renderRoles(); renderList(); }
@@ -897,46 +927,87 @@ $('#homeSeats').innerHTML = members.map((m) => `<span class="seat"><img src="${I
 $('#draftBtn').addEventListener('click', () => {
   if (!$('#wNotice').value.trim()) { $('#wNotice').focus(); toast('공고 링크나 내용을 먼저 붙여 넣어 주세요.'); return; }
   $('#draftLoading').hidden = false; $('#draftBtn').disabled = true;
-  setTimeout(() => {
+  const set = (id, v) => { const el = $('#' + id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+  const pick = (roles) => $$('#wRoles .chip').forEach((c) => c.setAttribute('aria-pressed', String(roles.includes(c.textContent))));
+  ai('draft', { notice: $('#wNotice').value, today: todayStr() }).then((r) => {
     $('#draftLoading').hidden = true; $('#draftBtn').disabled = false;
-    const set = (id, v) => { const el = $('#' + id); el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); };
+    if (r && r.title) {
+      set('wTitle', String(r.title).slice(0, 40)); set('wBody', String(r.body || '').slice(0, 500)); pick(r.roles || []);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(r.due || '')) $('#wDue').value = r.due;
+      toast('AI가 공고를 읽고 초안을 잡았어요. 고쳐서 올려 주세요.'); return;
+    }
     set('wTitle', 'CTL 역량공모전 같이 나갈 디자인, 영상 팀원 구해요');
     set('wBody', '「AI로 바꾸는 단국 라이프」 공모전에 팀 부문으로 나가요.\n제출물이 작동하는 웹과 60~90초 숏폼이라 화면 디자인과 영상 편집을 맡아 줄 분을 찾아요.\n마감은 12월 6일, 본선은 12월 22일이에요.');
-    $$('#wRoles .chip').forEach((c) => c.setAttribute('aria-pressed', String(['디자인', '영상'].includes(c.textContent))));
-    $('#wDue').value = '2026-12-06'; toast('공고의 제출물을 보고 디자인, 영상 역할을 골랐어요.');
-  }, 1100);
+    pick(['디자인', '영상']); $('#wDue').value = '2026-12-06'; toast('AI 서버에 연결하지 못해 예시 초안을 넣었어요.');
+  });
 });
 $('#writeForm').addEventListener('submit', (e) => {
   e.preventDefault(); if (!$('#wTitle').value.trim()) { $('#wTitle').focus(); toast('제목을 적어 주세요.'); return; }
-  toast('올렸어요. 관심사가 맞는 학생들에게 알림을 보냈어요.'); location.hash = '#list';
+  const type = $('#wType [aria-pressed="true"]')?.textContent || '공모전', due = $('#wDue').value;
+  const roles = $$('#wRoles .chip[aria-pressed="true"]').map((c) => [c.textContent, 'open']);
+  const id = Math.max(...posts.map((p) => p.id)) + 1;
+  posts.unshift({ id, type, due: due ? `${+due.slice(5, 7)}/${+due.slice(8, 10)}` : '상시', title: $('#wTitle').value.trim(), ava: 'bear', author: '내가 쓴 글', global: true,
+    roles: [['작성자', 'mine'], ...(roles.length ? roles : [['팀원', 'open']])], why: '내가 올린 모집글이에요.', body: { ko: $('#wBody').value.trim() || $('#wTitle').value.trim() } });
+  e.target.reset(); $$('#writeForm .counter').forEach((c) => { c.textContent = c.textContent.replace(/^\d+/, '0'); });
+  toast('올렸어요. 관심사가 맞는 학생들에게 알림을 보냈어요.'); location.hash = `#post-${id}`;
 });
 
 /* team */
 function renderTeam() {
-  const done = todos.filter((t) => t.done).length, pct = Math.round(done / todos.length * 100);
+  const done = todos.filter((t) => t.done).length, pct = todos.length ? Math.round(done / todos.length * 100) : 0;
   $('#teamPct').textContent = `${pct}%`; $('#teamBar').style.width = `${pct}%`;
   const mine = todos.filter((t) => t.who === 2), md = mine.filter((t) => t.done).length, mp = Math.round(md / mine.length * 100);
   $('#homeProgTxt').textContent = `팀 할 일 ${done}/${todos.length}개 완료`; $('#homeProgBar').style.width = `${pct}%`; $('#homeProgPct').textContent = `${pct}%`;
-  $('#rings').innerHTML = members.map((m, i) => { const l = todos.filter((t) => t.who === i); const p = Math.round(l.filter((t) => t.done).length / l.length * 100);
+  $('#rings').innerHTML = members.map((m, i) => { const l = todos.filter((t) => t.who === i); const p = l.length ? Math.round(l.filter((t) => t.done).length / l.length * 100) : 0;
     return `<li class="ring"><span class="ring-pic" style="--p:${p}"><span><img src="${I(m.icon)}" alt=""></span></span>${esc(m.name)}<small>${p}%</small></li>`; }).join('');
-  $('#todo').innerHTML = todos.map((t, i) => `<tr class="${t.done ? 'done' : ''}"><td>${esc(t.t)}</td><td><span class="who"><img src="${I(members[t.who].icon)}" alt="">${esc(members[t.who].name)}</span></td><td>${t.due}</td><td><input type="checkbox" class="check" data-i="${i}" ${t.done ? 'checked' : ''} aria-label="${esc(t.t)} 완료"></td></tr>`).join('');
+  $('#todo').innerHTML = todos.map((t, i) => `<tr class="${t.done ? 'done' : ''}"><td>${esc(t.t)}</td><td><span class="who"><img src="${I(members[t.who]?.icon || 'person_raising_hand')}" alt="">${esc(members[t.who]?.name || '미정')}</span></td><td>${t.due}</td><td><input type="checkbox" class="check" data-i="${i}" ${t.done ? 'checked' : ''} aria-label="${esc(t.t)} 완료"></td></tr>`).join('');
 }
 $('#todo').addEventListener('change', (e) => { todos[+e.target.dataset.i].done = e.target.checked; renderTeam(); });
 const votes = { a: 2, b: 1 }; let myVote = null;
 function renderVote() { $('#va').textContent = votes.a; $('#vb').textContent = votes.b; $('#vaBar').style.flexGrow = votes.a; $('#vbBar').style.flexGrow = votes.b; $('#voteCount').textContent = `${votes.a + votes.b}/4명 참여`; }
 $('#voteOpts').addEventListener('click', (e) => { const b = e.target.closest('[data-v]'); if (!b) return; if (myVote) votes[myVote]--; myVote = b.dataset.v; votes[myVote]++; renderVote(); });
-let timer = null, sec = 0;
+let timer = null, sec = 0, rec = null, finalText = '';
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function showMinutes(r, fromAI) {
+  $('#mLoading').hidden = true; $('#mBody').hidden = false; $('#mDate').textContent = '방금 끝난 회의';
+  if (!r) return;
+  $('#mSum').textContent = r.summary || '';
+  $('#mDec').innerHTML = (r.decisions || []).map((d) => `<li>${esc(d)}</li>`).join('');
+  const who = (o) => { o = String(o || ''); if (!o) return -1; const i = members.findIndex((m) => o.includes(m.name) || m.name.includes(o)); return i; };
+  const add = (r.todos || []).slice(0, 8).map((t) => ({ t: String(t.task || '').slice(0, 30), who: who(t.owner), due: t.due || '-', done: false })).filter((t) => t.t);
+  todos = [...add, ...todos.filter((t) => !t.fresh)]; add.forEach((t) => { t.fresh = true; }); renderTeam();
+  if (fromAI) toast(`AI가 할 일 ${add.length}개를 담당자별로 나눴어요.`);
+}
+async function summarize(text) {
+  $('#mBody').hidden = true; $('#mLoading').hidden = false;
+  const r = await ai('minutes', { transcript: text, members: members.map((m) => m.name), today: todayStr() });
+  if (r) { showMinutes(r, true); return; }
+  showMinutes(null); toast('AI 서버에 연결하지 못해 기존 회의록을 보여 드려요.');
+}
+function stopRec() {
+  clearInterval(timer); timer = null; $('#recbar').hidden = true; const b = $('#recBtn'); b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', '회의 녹음 시작');
+  if (rec) { rec.onend = null; rec.stop(); rec = null; }
+  const text = finalText.trim(); $('#mLive').hidden = true;
+  if (!text) { toast(SR ? '받아쓴 내용이 없어요. 회의 내용을 붙여 넣어도 돼요.' : '이 브라우저는 받아쓰기를 지원하지 않아요. 회의 내용을 붙여 넣어 주세요.'); $('.paste').open = true; return; }
+  summarize(text);
+}
 $('#recBtn').addEventListener('click', () => {
   const b = $('#recBtn');
-  if (!timer) {
-    sec = 0; $('#recTime').textContent = '00:00'; $('#recbar').hidden = false; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', '녹음 끝내기'); window.scrollTo({ top: 0, behavior: 'smooth' });
-    timer = setInterval(() => { sec++; $('#recTime').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
-  } else {
-    clearInterval(timer); timer = null; $('#recbar').hidden = true; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', '회의 녹음 시작');
-    $('#mBody').hidden = true; $('#mLoading').hidden = false;
-    setTimeout(() => { $('#mLoading').hidden = true; $('#mBody').hidden = false; $('#mDate').textContent = '방금 끝난 회의'; toast('회의록을 정리하고 원본 음성은 지웠어요.'); }, 1300);
-  }
+  if (timer) { stopRec(); return; }
+  sec = 0; finalText = ''; $('#recTime').textContent = '00:00'; $('#recbar').hidden = false; b.setAttribute('aria-pressed', 'true'); b.setAttribute('aria-label', '녹음 끝내기'); window.scrollTo({ top: 0, behavior: 'smooth' });
+  timer = setInterval(() => { sec++; $('#recTime').textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; }, 1000);
+  if (!SR) { toast('이 브라우저는 받아쓰기를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.'); return; }
+  rec = new SR(); rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = (e) => {
+    let interim = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) finalText += t + ' '; else interim += t; }
+    const live = $('#mLive'); live.hidden = false; live.innerHTML = `${esc(finalText)}<em>${esc(interim)}</em>`; live.scrollTop = live.scrollHeight;
+  };
+  rec.onerror = (e) => { if (e.error === 'not-allowed') { toast('마이크 권한을 허용해 주세요.'); stopRec(); } };
+  rec.onend = () => { if (rec) try { rec.start(); } catch (_) {} };
+  try { rec.start(); toast('받아쓰기를 시작했어요. 다시 누르면 AI가 정리해요.'); } catch (_) {}
 });
+$('#mPasteBtn').addEventListener('click', () => { const v = $('#mPaste').value.trim(); if (!v) { $('#mPaste').focus(); toast('회의 내용을 붙여 넣어 주세요.'); return; } summarize(v); });
 $('#moodForm').addEventListener('submit', (e) => { e.preventDefault(); toast('익명으로 보냈어요. 팀에는 평균만 보여요.'); });
 
 /* me, alerts */
