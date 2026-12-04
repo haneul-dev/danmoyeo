@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>단모여</title>
 <meta name="description" content="단국대 학생끼리 공모전과 스터디 팀원을 찾고, 팀 회의를 AI가 정리해 주는 웹앱">
-<meta name="theme-color" content="#F5F6F8">
+<meta name="theme-color" content="#EEF4FF">
 <link rel="icon" href="assets/icons/bear.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root {
   --blue: #1A6BFF; --blue-deep: #0F56D9; --blue-50: #EBF2FF; --blue-100: #D6E4FF;
-  --bg: #F5F6F8; --card: #FFFFFF; --ink: #191F28; --ink-2: #333D4B; --sub: #6B7684; --faint: #ADB5BD; --line: #EEF0F3; --fill: #F2F4F6;
+  --bg: #EEF4FF; --card: #FFFFFF; --ink: #191F28; --ink-2: #333D4B; --sub: #6B7684; --faint: #ADB5BD; --line: #EEF0F3; --fill: #F2F4F6;
   --green: #12B886; --red: #F04452; --yellow: #FFC53D;
   --t-blue: #E8F0FF; --t-yellow: #FFF4D6; --t-green: #E3F8F0; --t-pink: #FDECEF; --t-sky: #E6F6FF;
   --r-xl: 24px; --r-lg: 20px; --r-md: 14px; --r-sm: 10px;
@@ -62,8 +62,10 @@ main { padding: 0 20px; }
 .link svg { width: 16px; height: 16px; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 56px; padding: 0 20px; border-radius: var(--r-md); background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; transition: background-color .15s, transform .1s; }
-.btn:hover { background: #000; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 56px; padding: 0 20px; border-radius: var(--r-md); background: var(--blue); color: #fff; font-weight: 700; font-size: 16px; transition: background-color .15s, transform .1s; }
+.btn:hover { background: var(--blue-deep); }
+.btn.dark { background: var(--ink); }
+.btn.dark:hover { background: #000; }
 .btn:active { transform: scale(0.985); }
 .btn:disabled { background: var(--faint); cursor: not-allowed; transform: none; }
 .btn.blue { background: var(--blue); }
@@ -75,20 +77,20 @@ main { padding: 0 20px; }
 .btn.sm { height: 40px; padding: 0 14px; border-radius: 12px; font-size: 14px; }
 .btn.block { width: 100%; }
 .btn img { width: 20px; height: 20px; }
-.dock { position: sticky; bottom: 0; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, rgba(245, 246, 248, 0)); }
+.dock { position: sticky; bottom: 0; padding: 12px 0 calc(16px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, rgba(238, 244, 255, 0)); }
 
 /* chips, seg */
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
 .chips.wrap { flex-wrap: wrap; }
 .chip { flex: none; height: 36px; padding: 0 14px; border-radius: 10px; background: var(--card); color: var(--sub); font-size: 14px; font-weight: 600; box-shadow: inset 0 0 0 1px var(--line); transition: background-color .15s, color .15s; }
 .chip:hover { color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.chip[aria-pressed="true"] { background: var(--blue); color: #fff; box-shadow: none; }
 .card .chip { background: var(--fill); box-shadow: none; }
-.card .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.card .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .seg3 { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 8px; }
 .opt { height: 48px; border-radius: 12px; background: var(--fill); color: var(--sub); font-weight: 600; font-size: 15px; transition: background-color .15s, color .15s, box-shadow .15s; }
 .opt:hover { color: var(--ink); }
-.opt[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.opt[aria-pressed="true"] { background: var(--blue-50); color: var(--blue); box-shadow: inset 0 0 0 2px var(--blue); }
 .tag { display: inline-flex; align-items: center; height: 24px; padding: 0 8px; border-radius: 6px; background: var(--fill); color: var(--sub); font-size: 12px; font-weight: 600; }
 .tag.blue { background: var(--blue-50); color: var(--blue); }
 .tag.green { background: var(--t-green); color: #0C8A63; }
@@ -103,10 +105,6 @@ main { padding: 0 20px; }
 
 /* cards */
 .card { display: grid; gap: 12px; padding: 20px; border-radius: var(--r-lg); background: var(--card); box-shadow: var(--shadow); }
-.banner { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 16px; border-radius: var(--r-md); background: var(--blue); color: #fff; font-size: 14px; font-weight: 600; }
-.banner img { width: 22px; height: 22px; }
-.banner button { margin-left: auto; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); color: #fff; }
-.banner button svg { width: 14px; height: 14px; }
 
 /* progress card */
 .prog-top { display: flex; align-items: center; gap: 8px; }
@@ -196,8 +194,8 @@ main { padding: 0 20px; }
 .dd.hot { color: var(--red); }
 
 /* onboarding */
-.progress { height: 4px; border-radius: 999px; background: #E5E8EB; overflow: hidden; }
-.progress i { display: block; height: 100%; background: var(--ink); border-radius: 999px; transition: width .3s; }
+.progress { height: 4px; border-radius: 999px; background: var(--blue-100); overflow: hidden; }
+.progress i { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width .3s; }
 .step { font-size: 14px; font-weight: 700; color: var(--ink-2); }
 .cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 8px; list-style: none; margin: 0; padding: 0; }
 .cat { display: grid; justify-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--faint); }
@@ -295,13 +293,54 @@ main { padding: 0 20px; }
 .alert small { font-size: 13px; color: var(--sub); }
 
 /* bottom nav */
-.nav { position: fixed; z-index: 30; left: 50%; bottom: 0; translate: -50% 0; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px env(safe-area-inset-bottom); background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+.nav { position: fixed; z-index: 30; left: 50%; bottom: 0; translate: -50% 0; width: 100%; max-width: 440px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 0 6px env(safe-area-inset-bottom); background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); border-radius: 24px 24px 0 0; box-shadow: 0 -4px 24px rgba(25, 31, 40, 0.06); }
 .nav a { position: relative; display: grid; justify-items: center; gap: 2px; padding: 10px 0 12px; font-size: 11px; font-weight: 600; color: var(--faint); transition: color .15s; }
 .nav a img { width: 26px; height: 26px; filter: grayscale(1) opacity(0.45); transition: filter .15s; }
 .nav a:hover img { filter: grayscale(1) opacity(0.7); }
 .nav a[aria-current="page"] { color: var(--blue); }
 .nav a[aria-current="page"] img { filter: none; }
-.nav a[aria-current="page"]::before { content: ""; position: absolute; top: -1px; left: 22%; right: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue); }
+.nav a[aria-current="page"]::before { content: ""; position: absolute; top: 0; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--blue); }
+.nav .plus-tab { align-content: center; }
+.nav .plus { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 17px; background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgba(26, 107, 255, 0.35); transition: transform .15s; }
+.nav .plus-tab:hover .plus { transform: translateY(-2px); }
+.nav .plus svg { width: 26px; height: 26px; }
+/* v1 pieces */
+.ai-pill { display: inline-flex; align-items: center; gap: 6px; height: 36px; margin-right: 2px; padding: 0 13px 0 5px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 700; font-size: 14px; transition: background-color .15s; }
+.ai-pill:hover { background: var(--blue-deep); }
+.ai-pill span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: #fff; color: var(--blue); font-size: 11px; font-weight: 800; }
+.profile { display: flex; align-items: center; gap: 14px; }
+.profile .ava { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); }
+.profile .ava img { width: 40px; height: 40px; }
+.profile b { display: block; font-size: 19px; font-weight: 700; }
+.profile svg { margin-left: auto; width: 22px; height: 22px; color: var(--sub); }
+.sep { display: inline-block; width: 1px; height: 11px; margin: 0 8px; background: #D1D6DB; vertical-align: -1px; }
+.quick { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 6px; scrollbar-width: none; }
+.quick a { position: relative; flex: none; display: grid; justify-items: center; gap: 8px; width: 64px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.quick a > span { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); transition: transform .15s; }
+.quick a:hover > span { transform: translateY(-2px); }
+.quick img { width: 36px; height: 36px; }
+.quick .qn { position: absolute; top: -2px; right: 0; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; display: grid; place-items: center; border: 2px solid var(--bg); }
+.carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -20px; padding: 0 20px; scrollbar-width: none; }
+.ncard { position: relative; flex: 0 0 100%; scroll-snap-align: center; display: grid; gap: 6px; align-content: center; min-height: 128px; padding: 22px 64px 22px 22px; border-radius: var(--r-xl); background: var(--blue); color: #fff; overflow: hidden; }
+.ncard.alt { background: var(--ink); }
+.ncard b { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.ncard small { font-size: 13px; color: rgba(255, 255, 255, 0.75); }
+.ncard .dtag { justify-self: start; padding: 1px 9px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 12px; font-weight: 800; }
+.ncard .go { position: absolute; right: 20px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 999px; background: #fff; color: var(--blue); }
+.ncard.alt .go { color: var(--ink); }
+.ncard .go svg { width: 16px; height: 16px; }
+.dots { display: flex; justify-content: center; gap: 5px; }
+.dots i { width: 6px; height: 6px; border-radius: 999px; background: #C5CDD8; transition: width .2s, background-color .2s; }
+.dots i.on { width: 18px; background: var(--blue); }
+.hscroll { display: flex; gap: 12px; overflow-x: auto; margin: 0 -20px; padding: 2px 20px 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.tcard { flex: 0 0 80%; scroll-snap-align: start; transition: transform .15s; }
+.tcard:hover { transform: translateY(-2px); }
+.thead { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.thead .ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; background: var(--blue-50); }
+.thead .ic img { width: 22px; height: 22px; }
+.thead .live { width: 6px; height: 6px; border-radius: 999px; background: var(--blue); }
+.left { font-size: 13px; color: var(--sub); }
+.left b { color: var(--ink-2); font-weight: 600; font-variant-numeric: tabular-nums; }
 
 .toast { position: fixed; z-index: 40; left: 50%; bottom: 110px; translate: -50% 8px; width: min(calc(100% - 40px), 400px); padding: 14px 18px; border-radius: 14px; background: rgba(25, 31, 40, 0.92); color: #fff; font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; }
 .toast.show { opacity: 1; translate: -50% 0; }
@@ -353,17 +392,29 @@ main { padding: 0 20px; }
   <section data-view="home" data-nav="home">
     <header class="topbar"><a class="wordmark" href="#home" style="font-size: 24px;" aria-label="단모여 홈"><span class="dan">단</span>모여<span class="dot"></span></a>
       <div class="icons">
-        <a class="ib" href="#list" aria-label="모집 찾기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+        <a class="ai-pill" href="#write"><span>AI</span>초안</a>
         <a class="ib" href="#alerts" aria-label="알림, 새 알림 있음" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot"></i></a>
-        <a class="ib" href="#me" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
       </div></header>
     <main class="view">
-      <div class="banner" id="banner"><img src="assets/icons/sparkles.png" alt="">카드를 넘기며 마음에 드는 모집을 골라 보세요<button id="bannerX" aria-label="안내 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <a class="profile" href="#me"><span class="ava"><img src="assets/icons/bear.png" alt=""></span><span><b>단국곰</b><span class="sub" id="homeSub">단국대학교<span class="sep"></span>SW융합대학 3학년</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
 
-      <a class="card" href="#team">
-        <div class="prog-top"><p class="h2"><b>단국곰</b>님의 이번 주 할 일</p><span class="tag">팀 공간 가기</span></div>
-        <div class="prog-row"><div style="flex: 1; display: grid; gap: 6px;"><span class="prog-small" id="myProgTxt">0/0</span><div class="bar"><i id="myProgBar" style="width: 0;"></i></div></div><span class="prog-num" id="myProgNum">0%</span></div>
-      </a>
+      <nav class="quick" aria-label="바로가기">
+        <a href="#contests"><span><img src="assets/icons/trophy.png" alt=""></span>공모전</a>
+        <a href="#list" data-type="스터디"><span><img src="assets/icons/books.png" alt=""></span>스터디</a>
+        <a href="#list" data-type="프로젝트"><span><img src="assets/icons/laptop.png" alt=""></span>프로젝트</a>
+        <a href="#list" data-type="언어교환"><span><img src="assets/icons/globe.png" alt=""></span>언어교환</a>
+        <a href="#list" data-type="가볍게"><span><img src="assets/icons/shoe.png" alt=""></span>가볍게</a>
+        <a href="#list" data-like><span><img src="assets/icons/heart.png" alt=""></span>관심<i class="qn" id="likeCount" hidden>0</i></a>
+      </nav>
+
+      <div class="sec">
+        <div class="sec-head"><h2 class="h2">교내 공모전</h2><a class="link" href="#contests">전체 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="carousel" id="carousel">
+          <a class="ncard" href="#contests"><span class="dtag" id="ddayCar">D-1</span><b>CTL Membership 역량공모전<br>AI로 바꾸는 단국 라이프</b><small>2026년 12월 6일(일) 제출 마감</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+          <a class="ncard alt" href="#contests"><span class="dtag">예시</span><b>겨울방학 SW 해커톤<br>참가팀 모집</b><small>12월 12일 마감</small><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        </div>
+        <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i></div>
+      </div>
 
       <div class="sec">
         <div class="sec-head"><h2 class="h2">추천 모집</h2><span class="count" id="deckCount"></span></div>
@@ -376,17 +427,20 @@ main { padding: 0 20px; }
       </div>
 
       <div class="sec">
-        <div class="sec-head"><h2 class="h2">마감 임박 공모전</h2><a class="link" href="#contests">전체 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
-        <div id="homeContests" class="feed"></div>
-      </div>
-
-      <div class="sec">
-        <div class="sec-head"><h2 class="h2"><span style="color: var(--blue);">단국곰</span>님의 팀</h2><a class="link" href="#team">편집</a></div>
-        <div class="tiles">
-          <a class="tile" href="#team"><b>CTL 역량공모전</b><small>4명</small><img src="assets/icons/trophy.png" alt=""></a>
-          <a class="tile" href="#team"><b>회계원리 스터디</b><small>2명</small><img src="assets/icons/books.png" alt=""></a>
-          <a class="tile" href="#list"><b>관심 표시한 모집</b><small id="likeCount">0개</small><img src="assets/icons/heart.png" alt=""></a>
-          <a class="tile add" href="#write">새 모집 만들기 +</a>
+        <div class="sec-head"><h2 class="h2">내 팀</h2><a class="link" href="#team">팀 공간 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></div>
+        <div class="hscroll">
+          <a class="card tcard" href="#team">
+            <div class="thead"><span class="ic"><img src="assets/icons/trophy.png" alt=""></span>CTL 역량공모전<i class="live"></i></div>
+            <div class="seats" id="homeSeats"></div>
+            <div style="display: grid; gap: 6px;"><div class="sec-head"><span class="prog-small" id="homeProgTxt">0/0</span><b class="prog-small" style="color: var(--blue); font-weight: 700;" id="homeProgPct">0%</b></div><div class="bar"><i id="homeProgBar" style="width: 0;"></i></div></div>
+            <p class="left">남은 기한<span class="sep"></span><b class="countdown">-</b></p>
+          </a>
+          <a class="card tcard" href="#team">
+            <div class="thead"><span class="ic"><img src="assets/icons/books.png" alt=""></span>회계원리 스터디</div>
+            <div class="seats"><span class="seat"><img src="assets/icons/woman_student.png" alt=""></span><span class="seat"><img src="assets/icons/bear.png" alt=""></span><span class="seat open">+1</span></div>
+            <div style="display: grid; gap: 6px;"><div class="sec-head"><span class="prog-small">1/2회 출석</span><b class="prog-small" style="color: var(--blue); font-weight: 700;">50%</b></div><div class="bar"><i style="width: 50%;"></i></div></div>
+            <p class="left">다음 모임<span class="sep"></span><b>월요일 저녁 7시</b></p>
+          </a>
         </div>
       </div>
     </main>
@@ -435,8 +489,8 @@ main { padding: 0 20px; }
   </section>
 
   <!-- 공모전 -->
-  <section data-view="contests" data-nav="contests">
-    <header class="topbar"><span class="logo">공모전</span></header>
+  <section data-view="contests" data-nav="home">
+    <header class="appbar"><a class="ib" href="#home" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><h1>교내 공모전</h1><span></span></header>
     <main class="view" style="gap: 14px;">
       <p class="count" id="cCount">교내 공지를 불러오고 있어요</p>
       <div class="card">
@@ -547,12 +601,12 @@ main { padding: 0 20px; }
     </main>
   </section>
 
-  <p class="foot" id="foot">단모여 프로토타입이에요. CTL 역량공모전을 빼고 모집글과 공지는 예시 데이터예요. 3D 아이콘은 Microsoft Fluent Emoji(MIT)를 썼어요.</p>
+  <p class="foot" id="foot">단모여 프로토타입이에요. CTL 역량공모전을 빼고 모집글과 공지는 예시 데이터예요. 3D 아이콘은 Microsoft Fluent Emoji(MIT)를 썼어요. 이전 시안: <a href="v1/" style="text-decoration: underline;">v1</a>, <a href="v2/" style="text-decoration: underline;">v2</a></p>
 
   <nav class="nav" id="nav" aria-label="주요 메뉴">
     <a href="#home" data-tab="home"><img src="assets/icons/house.png" alt="">홈</a>
     <a href="#list" data-tab="list"><img src="assets/icons/handshake.png" alt="">모집</a>
-    <a href="#contests" data-tab="contests"><img src="assets/icons/trophy.png" alt="">공모전</a>
+    <a href="#write" class="plus-tab" aria-label="모집글 쓰기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
     <a href="#team" data-tab="team"><img src="assets/icons/team.png" alt="">내 팀</a>
     <a href="#me" data-tab="me"><img src="assets/icons/me.png" alt="">마이</a>
   </nav>
@@ -621,7 +675,7 @@ function tick() {
   const ms = new Date(2026, 11, 6, 23, 59, 59) - new Date();
   let txt = '마감됐어요';
   if (ms > 0) { const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60; txt = `${d ? d + '일 ' : ''}${h}시간 ${m}분`; }
-  $$('.countdown').forEach((e) => { e.textContent = txt; }); $('#ddayTag').textContent = dday(notices[0].date);
+  $$('.countdown').forEach((e) => { e.textContent = txt; }); $('#ddayTag').textContent = dday(notices[0].date); $('#ddayCar').textContent = dday(notices[0].date);
 }
 tick(); setInterval(tick, 30000);
 
@@ -649,7 +703,7 @@ document.addEventListener('click', (e) => {
 });
 $('#next1').addEventListener('click', (e) => { if (!interests.length) { e.preventDefault(); toast('관심 분야를 하나 이상 골라 주세요.'); } });
 $$('[data-finish]').forEach((a) => a.addEventListener('click', () => { store.set('onboarded', true); toast('반가워요! 관심사에 맞는 모집을 모아 뒀어요.'); }));
-$('#campus').addEventListener('click', () => { const c = $('#campus [aria-pressed="true"]').textContent; $('#meSub').textContent = `${c}캠퍼스 SW융합대학 3학년`; });
+$('#campus').addEventListener('click', () => { const c = $('#campus [aria-pressed="true"]').textContent; $('#meSub').textContent = `${c}캠퍼스 SW융합대학 3학년`; $('#homeSub').innerHTML = `단국대학교 ${c}<span class="sep"></span>SW융합대학 3학년`; });
 
 /* seats */
 const seatsHTML = (roles) => {
@@ -708,9 +762,7 @@ function bindSwipe(card) {
 }
 $('#passBtn').addEventListener('click', () => decide(false));
 $('#likeBtn').addEventListener('click', () => decide(true));
-$('#bannerX').addEventListener('click', () => { $('#banner').hidden = true; store.set('banner', false); });
-if (store.get('banner', true) === false) $('#banner').hidden = true;
-function updateLikes() { $('#likeCount').textContent = `${liked.length}개`; }
+function updateLikes() { const c = $('#likeCount'); c.textContent = liked.length; c.hidden = !liked.length; }
 
 /* list */
 let tab = 'all', typeF = '공모전';
@@ -719,6 +771,7 @@ function renderList() {
   if (tab === 'type') list = posts.filter((p) => p.type === typeF);
   if (tab === 'like') list = posts.filter((p) => liked.includes(p.id));
   $('#typeChips').hidden = tab !== 'type';
+  $$('.utab').forEach((x) => x.setAttribute('aria-selected', String(x.dataset.t === tab))); $$('#typeChips .chip').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.f === typeF)));
   $('#listCount').innerHTML = list.length ? `<b>${list.length}</b>개의 모집이 있어요` : '';
   $('#feedEmpty').hidden = !(tab === 'like' && !list.length);
   $('#feed').innerHTML = list.map((p) => `<li><a class="lcard" href="#post-${p.id}">${thumb(p)}
@@ -762,8 +815,9 @@ function loadContests() {
 }
 $('#cRetry').addEventListener('click', loadContests);
 document.addEventListener('click', (e) => { const a = e.target.closest('[data-n]'); if (a) pending = notices[+a.dataset.n]; });
-$('#homeContests').innerHTML = notices.slice(0, 2).map((n, i) => `<a class="lcard compact" href="#contests"><div class="thumb 공모전"><img src="${I(i ? 'laptop' : 'trophy')}" alt=""></div>
-  <div style="display: grid; gap: 4px;"><div class="meta"><span class="dd${i ? '' : ' hot'}">${dday(n.date)}</span><span>${esc(n.due)} 마감</span>${n.real ? '' : '<span class="tag">예시</span>'}</div><p style="font-weight: 700; line-height: 1.4;">${esc(n.title)}</p></div></a>`).join('');
+$('#carousel').addEventListener('scroll', (e) => { const k = Math.round(e.target.scrollLeft / e.target.clientWidth); $$('#dots i').forEach((d, n) => d.classList.toggle('on', n === k)); }, { passive: true });
+$$('.quick a[data-type], .quick a[data-like]').forEach((a) => a.addEventListener('click', () => { if (a.hasAttribute('data-like')) tab = 'like'; else { tab = 'type'; typeF = a.dataset.type; } }));
+$('#homeSeats').innerHTML = members.map((m) => `<span class="seat"><img src="${I(m.icon)}" alt="${esc(m.name)}"></span>`).join('');
 
 /* write */
 $('#draftBtn').addEventListener('click', () => {
@@ -788,7 +842,7 @@ function renderTeam() {
   const done = todos.filter((t) => t.done).length, pct = Math.round(done / todos.length * 100);
   $('#teamPct').textContent = `${pct}%`; $('#teamBar').style.width = `${pct}%`;
   const mine = todos.filter((t) => t.who === 2), md = mine.filter((t) => t.done).length, mp = Math.round(md / mine.length * 100);
-  $('#myProgTxt').textContent = `${md}/${mine.length}개 완료`; $('#myProgBar').style.width = `${mp}%`; $('#myProgNum').textContent = `${mp}%`;
+  $('#homeProgTxt').textContent = `팀 할 일 ${done}/${todos.length}개 완료`; $('#homeProgBar').style.width = `${pct}%`; $('#homeProgPct').textContent = `${pct}%`;
   $('#rings').innerHTML = members.map((m, i) => { const l = todos.filter((t) => t.who === i); const p = Math.round(l.filter((t) => t.done).length / l.length * 100);
     return `<li class="ring"><span class="ring-pic" style="--p:${p}"><span><img src="${I(m.icon)}" alt=""></span></span>${esc(m.name)}<small>${p}%</small></li>`; }).join('');
   $('#todo').innerHTML = todos.map((t, i) => `<tr class="${t.done ? 'done' : ''}"><td>${esc(t.t)}</td><td><span class="who"><img src="${I(members[t.who].icon)}" alt="">${esc(members[t.who].name)}</span></td><td>${t.due}</td><td><input type="checkbox" class="check" data-i="${i}" ${t.done ? 'checked' : ''} aria-label="${esc(t.t)} 완료"></td></tr>`).join('');
