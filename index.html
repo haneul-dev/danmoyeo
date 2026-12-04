@@ -274,6 +274,9 @@ main { padding: 0 20px; }
 body.white, body.white .app, body.white .appbar { background: var(--card); }
 body.white .dock { background: linear-gradient(to top, #fff 70%, rgba(255, 255, 255, 0)); }
 body.white .steps i { background: var(--fill); }
+body.white .select { background: var(--fill); }
+body.white .chip { background: var(--fill); box-shadow: none; }
+body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .textarea { height: auto; min-height: 128px; padding: 14px 16px 30px; resize: none; line-height: 1.55; }
 .input:focus, .textarea:focus, .select:focus { outline: none; border-color: var(--ink); }
 .counter { position: absolute; right: 14px; bottom: 10px; font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; pointer-events: none; }
@@ -950,7 +953,7 @@ function route() {
   if (!el) { name = 'home'; el = $('[data-view="home"]'); }
   $$('[data-view]').forEach((s) => { s.hidden = s !== el; });
   const bare = el.hasAttribute('data-bare');
-  document.body.classList.toggle('white', name === 'step' && (arg || '1') === '1');
+  document.body.classList.toggle('white', name === 'step');
   $('#nav').hidden = bare; $('#foot').hidden = name === 'start' || name === 'step'; $('#app').classList.toggle('with-nav', !bare);
   $$('#nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === el.dataset.nav)); $$('#nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
   if (name === 'post') renderPost(+arg);
