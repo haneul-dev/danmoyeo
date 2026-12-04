@@ -953,7 +953,7 @@ function route() {
   if (!el) { name = 'home'; el = $('[data-view="home"]'); }
   $$('[data-view]').forEach((s) => { s.hidden = s !== el; });
   const bare = el.hasAttribute('data-bare');
-  document.body.classList.toggle('white', name === 'step');
+  document.body.classList.toggle('white', name === 'step' || name === 'done');
   $('#nav').hidden = bare; $('#foot').hidden = name === 'start' || name === 'step'; $('#app').classList.toggle('with-nav', !bare);
   $$('#nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === el.dataset.nav)); $$('#nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
   if (name === 'post') renderPost(+arg);
