@@ -1,6 +1,6 @@
-// 단모여 AI 서버 함수 (Vercel). Upstage Solar를 호출하고, 키는 환경변수 UPSTAGE_API_KEY에만 둔다.
+// 단모여 AI 서버 함수 (Vercel). Claude API를 호출하고, 키는 환경변수 ANTHROPIC_API_KEY에만 둔다.
 const ALLOWED = ['https://haneul-dev.github.io', 'http://localhost', 'http://127.0.0.1'];
-const MODEL = process.env.SOLAR_MODEL || 'solar-pro3';
+const MODEL = process.env.CLAUDE_MODEL || 'claude-sonnet-5-5';
 const LANGS = { ko: '한국어', en: 'English', vi: 'Tiếng Việt', zh: '简体中文' };
 const ROLES = ['기획', '개발', '디자인', '영상', '발표', '자료조사'];
 
@@ -46,21 +46,22 @@ module.exports = async (req, res) => {
   }
   if (req.method === 'OPTIONS') return res.status(204).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
-  if (!process.env.UPSTAGE_API_KEY) return res.status(503).json({ error: 'no key' });
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'no key' });
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : req.body || {};
   const pr = prompt(body.action, body);
   if (!pr) return res.status(400).json({ error: 'unknown action' });
 
   try {
-    const r = await fetch('https://api.upstage.ai/v1/chat/completions', {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.UPSTAGE_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: MODEL, temperature: 0.3, max_tokens: 1200, messages: [{ role: 'system', content: pr.system }, { role: 'user', content: pr.user }] }),
+      headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model: MODEL, max_tokens: 1200, temperature: 0.3, system: pr.system, messages: [{ role: 'user', content: pr.user }] }),
     });
     const j = await r.json();
     if (!r.ok) return res.status(502).json({ error: j.error?.message || 'upstream error' });
-    const out = parseJSON(j.choices?.[0]?.message?.content || '');
+    const text = (j.content || []).filter((c) => c.type === 'text').map((c) => c.text).join('');
+    const out = parseJSON(text);
     if (body.action === 'draft' && Array.isArray(out.roles)) out.roles = out.roles.filter((x) => ROLES.includes(x));
     return res.status(200).json(out);
   } catch (e) {
