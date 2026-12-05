@@ -18,12 +18,12 @@
 - [v2](v2/): MEALDO형 (스플래시, 온보딩, 스와이프 추천, 밑줄 탭)
 
 ## AI 기능
-`api/ai.js`는 Vercel 서버 함수예요. Claude API(`claude-sonnet-5-5`)로 세 가지를 처리해요.
+`api/ai.js`는 Vercel 서버 함수예요. Google Gemini API 무료 등급(`gemini-flash-lite-latest`)으로 세 가지를 처리해요.
 - `minutes`: 회의 받아쓰기 글 → 요약, 결정 사항, 할 일과 담당자, 기한
 - `draft`: 공모전 공고 → 모집글 제목, 소개, 필요한 역할, 마감일
 - `translate`: 모집글 → 영어, 베트남어, 중국어
 
-API 키는 Vercel 환경변수 `ANTHROPIC_API_KEY`에만 넣어요. 서버에 연결되지 않으면 화면은 예시 결과를 보여 줘요.
+API 키는 Vercel 환경변수 `GEMINI_API_KEY`에만 넣어요. 서버에 연결되지 않으면 화면은 예시 결과를 보여 줘요.
 회의 녹음은 브라우저 음성 인식(크롬, 사파리)으로 받아쓰고, 음성 파일은 서버로 보내지 않아요.
 
 ## 실행
