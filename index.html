@@ -521,7 +521,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 
   <!-- 모집 목록 -->
   <section data-view="list" data-nav="list">
-    <header class="topbar"><span class="logo">모집</span>
+    <header class="topbar"><a class="ib" href="#me" aria-label="뒤로" id="listBack" style="margin-left: -10px;" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><span class="logo">모집</span>
       <div class="icons"><a class="btn sm" href="#write" style="margin-right: 6px;">글쓰기 +</a></div></header>
     <main class="view" style="gap: 16px;">
       <div class="utabs" role="tablist" id="utabs">
@@ -1140,6 +1140,7 @@ function renderList() {
   if (selectedTab === 'mine') list = posts.filter((p) => p.own);
   $('#listFilters').hidden = showingApplications || showingMine;
   $('#utabs').hidden = showingMine;
+  $('#listBack').hidden = !showingMine;
   $('[data-view="list"] .topbar .logo').textContent = t(showingMine ? '내가 쓴 글' : '모집');
   if (showingApplications) {
     list = posts.filter(applicationFor).sort((a, b) => (applicationFor(b).appliedAt || 0) - (applicationFor(a).appliedAt || 0));
