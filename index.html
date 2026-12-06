@@ -477,10 +477,6 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
         <a class="ib" href="#alerts" aria-label="알림, 새 알림 있음" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot"></i></a>
       </div></header>
     <main class="view">
-      <div class="card" id="demoShortcuts">
-        <h2 class="h2">시연 바로가기</h2>
-        <div class="local-actions"><a class="btn soft sm" href="#post-3">지원하고 팀에 합류하기</a><a class="btn line sm" href="#post-6" id="demoIncomingLink">받은 지원 처리하기</a></div>
-      </div>
       <a class="profile" href="#me"><span class="ava"><img src="assets/icons/bear.png" alt=""></span><span><b>단국곰</b><span class="sub" id="homeSub">단국대학교<span class="sep"></span>SW융합대학 3학년</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a>
 
       <nav class="quick" aria-label="바로가기">
@@ -1856,7 +1852,6 @@ $('#moodForm').addEventListener('submit', (e) => {
 function renderMode() {
   $('#schoolBadge').textContent = t('학교 메일 인증 예시');
   $('#schoolBadge').classList.add('green');
-  $('#demoIncomingLink').hidden = !posts.some((post) => post.id === 6);
   const selectedType = $('#teamType').value;
   $('#teamType').innerHTML = Object.keys(TYPE_ICON).map((type) => `<option value="${esc(type)}">${eh(type)}</option>`).join('');
   if (selectedType) $('#teamType').value = selectedType;
