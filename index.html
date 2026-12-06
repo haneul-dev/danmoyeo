@@ -102,7 +102,7 @@ main { padding: 0 20px; }
 .tag.dark { background: var(--ink); color: #fff; }
 
 /* tabs (underline) */
-.utabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 -20px; border-bottom: 1px solid #E5E8EB; background: var(--bg); position: sticky; top: 60px; z-index: 15; }
+.utabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0 -20px; border-bottom: 1px solid #E5E8EB; background: var(--bg); position: sticky; top: 60px; z-index: 15; }
 .utab { position: relative; height: 46px; font-size: 13px; font-weight: 600; color: var(--faint); transition: color .15s; }
 .utab:hover { color: var(--sub); }
 .utab[aria-selected="true"] { color: var(--blue); }
@@ -287,7 +287,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 .hint { font-size: 12px; color: var(--sub); }
 .check { width: 22px; height: 22px; accent-color: var(--blue); }
 .lang { display: flex; padding: 4px; border-radius: 12px; background: var(--fill); }
-.lang button { flex: 1; height: 36px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--sub); transition: background-color .15s; }
+.lang button { flex: 1; height: 36px; border-radius: 9px; font-size: 13px; white-space: nowrap; font-weight: 600; color: var(--sub); transition: background-color .15s; }
 .lang button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
 .body-text { white-space: pre-line; line-height: 1.75; color: var(--ink-2); }
 .roles { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
@@ -437,12 +437,12 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
 
   <!-- 온보딩 1 -->
   <section data-view="step" data-n="1" data-bare>
-    <header class="appbar"><a class="ib" href="#start" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><select class="btn line sm language-select" data-site-language aria-label="앱 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select><a class="skip" href="#home" data-finish>건너뛰기</a></header>
+    <header class="appbar"><a class="ib" href="#start" aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></a><select class="btn line sm language-select" data-site-language aria-label="앱 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="vi" lang="vi">Tiếng Việt</option></select><a class="skip" href="#home" data-finish>건너뛰기</a></header>
     <main class="view" style="gap: 24px;">
       <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
       <div class="ob-head"><span class="ob-step">1 / 2</span><h1 class="ob-title" style="font-size: 24px;" data-i18n-html="interests">관심 <em>카테고리</em>를 선택해 주세요.</h1><p class="sub">고른 분야를 모집글 추천에 사용해요.</p></div>
       <div class="card" style="gap: 18px; padding: 22px 20px 26px;"><div class="sec-head"><h2 class="h2">관심 분야</h2><span class="sub" id="obCount">0개 선택</span></div><ul class="cats" id="cats1"></ul></div>
-      <p class="ob-note">나중에 마이페이지에서 언제든 바꿀 수 있어요.</p>
+      <p class="ob-note">나중에 내정보에서 언제든 바꿀 수 있어요.</p>
       <div class="dock"><a class="btn block" href="#step-2" id="next1">선택 완료</a></div>
     </main>
   </section>
@@ -456,7 +456,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
       <div class="field"><span>캠퍼스</span><div class="seg3" style="--n: 2;" data-single id="campus"><button class="opt" aria-pressed="true" data-c="죽전">죽전</button><button class="opt" aria-pressed="false" data-c="천안">천안</button></div></div>
       <div class="field"><span>학년</span><div class="seg3" style="--n: 4;" data-single id="grade"><button class="opt" aria-pressed="false">1학년</button><button class="opt" aria-pressed="false">2학년</button><button class="opt" aria-pressed="true">3학년</button><button class="opt" aria-pressed="false">4학년</button></div></div>
       <div class="field"><span>할 수 있는 역할</span><div class="chips wrap" id="obRoles"></div></div>
-      <label class="field"><span>앱 언어</span><select class="select" data-site-language><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select></label>
+      <label class="field"><span>앱 언어</span><select class="select" data-site-language><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="vi" lang="vi">Tiếng Việt</option></select></label>
       <div class="dock"><a class="btn block" href="#done">단모여 입장하기</a></div>
     </main>
   </section>
@@ -473,13 +473,11 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
   <section data-view="home" data-nav="home">
     <header class="topbar"><a class="wordmark" href="#home" style="font-size: 24px;" aria-label="단모여 홈"><span class="dan">단</span>모여<span class="dot"></span></a>
       <div class="icons">
-        <select class="btn line sm language-select" data-site-language aria-label="앱 언어"><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select>
         <a class="ai-pill" href="#write"><span>AI</span>초안</a>
         <a class="ib" href="#alerts" aria-label="알림, 새 알림 있음" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="dot" id="bellDot"></i></a>
       </div></header>
     <main class="view">
-      <a class="card sec-head" href="?mode=demo#home" data-mode-link><span><b data-mode-name>로컬 모드</b><small class="sub" style="display: block;" data-mode-note>이 브라우저에 저장한 작업</small></span><span class="tag blue" data-mode-action>시연 모드 열기</span></a>
-      <div class="card" id="demoShortcuts" hidden>
+      <div class="card" id="demoShortcuts">
         <h2 class="h2">시연 바로가기</h2>
         <div class="local-actions"><a class="btn soft sm" href="#post-3">지원하고 팀에 합류하기</a><a class="btn line sm" href="#post-6" id="demoIncomingLink">받은 지원 처리하기</a></div>
       </div>
@@ -531,7 +529,6 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
         <button class="utab" role="tab" aria-selected="false" data-t="type">유형별</button>
         <button class="utab" role="tab" aria-selected="false" data-t="like">관심</button>
         <button class="utab" role="tab" aria-selected="false" data-t="applied">지원 현황</button>
-        <button class="utab" role="tab" aria-selected="false" data-t="mine">내 글</button>
       </div>
       <div class="chips" id="typeChips" hidden>
         <button class="chip" aria-pressed="true" data-f="공모전">공모전</button><button class="chip" aria-pressed="false" data-f="스터디">스터디</button><button class="chip" aria-pressed="false" data-f="프로젝트">프로젝트</button><button class="chip" aria-pressed="false" data-f="가볍게">가볍게</button><button class="chip" aria-pressed="false" data-f="언어교환">언어교환</button>
@@ -562,7 +559,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
         <div style="display: flex; align-items: center; gap: 8px;"><span class="seat" style="width: 30px; height: 30px;"><img id="pAva" src="assets/icons/bear.png" alt=""></span><span class="sub" id="pAuthor"></span></div>
       </div>
       <div class="card">
-        <div class="lang" role="group" aria-label="보기 언어" id="lang"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="vi">Tiếng Việt</button><button aria-pressed="false" data-l="zh">中文</button></div>
+        <div class="lang" role="group" aria-label="보기 언어" id="lang"><button aria-pressed="true" data-l="ko">한국어</button><button aria-pressed="false" data-l="en">English</button><button aria-pressed="false" data-l="vi">Tiếng Việt</button><button aria-pressed="false" data-l="zh">中文</button><button aria-pressed="false" data-l="ja">日本語</button></div>
         <p class="body-text" id="pBody"></p>
       </div>
       <div class="sec"><h3 class="h2">역할별 자리</h3><ul class="roles" id="pRoles"></ul><p class="why" id="pWhy"></p></div>
@@ -697,7 +694,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
         <details class="paste" id="meetingPaste"><summary>회의 내용 붙여 넣고 정리하기</summary>
           <textarea class="textarea" id="mPaste" maxlength="6000" placeholder="녹음이 안 되는 환경이면 회의 메모나 카톡 대화를 붙여 넣어 주세요."></textarea>
           <button type="button" class="btn soft block" id="mPasteBtn"><img src="assets/icons/sparkles.png" alt="">AI로 회의록 정리</button>
-          <button type="button" class="btn line sm" id="loadExampleMinutes" hidden>시연용 회의록 불러오기</button>
+          <button type="button" class="btn line sm" id="loadExampleMinutes">시연용 회의록 불러오기</button>
         </details>
         <details class="paste" id="minutesEditor">
           <summary>회의록 기록·편집</summary>
@@ -736,7 +733,7 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
           <label class="field"><span>외부 채팅방 링크</span><input class="input" type="url" name="url" placeholder="https://" maxlength="500"></label>
           <div class="local-actions"><button class="btn line sm" type="submit">링크 저장</button><a class="btn soft sm" id="teamChatLink" target="_blank" rel="noopener noreferrer" hidden>채팅방 열기</a></div>
         </form>
-        <details class="paste" id="demoChat" hidden><summary>시연용 대화</summary><p class="sub">다음 모임 전에 준비한 내용을 여기서 공유해요.</p><p class="sub">좋아요, 모임 전에 정리해 둘게요.</p></details>
+        <details class="paste" id="demoChat"><summary>시연용 대화</summary><p class="sub">다음 모임 전에 준비한 내용을 여기서 공유해요.</p><p class="sub">좋아요, 모임 전에 정리해 둘게요.</p></details>
       </div>
       <form class="card" id="moodForm" style="gap: 14px;">
         <div class="sec-head"><h2 class="h2">팀 컨디션</h2><img src="assets/icons/seedling.png" alt="" width="28" height="28"></div>
@@ -750,16 +747,15 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
     <button class="fab fixed" id="recBtn" aria-pressed="false" aria-label="회의 녹음 시작"><img src="assets/icons/mic.png" alt=""></button>
   </section>
 
-  <!-- 마이 -->
+  <!-- 내정보 -->
   <section data-view="me" data-nav="me">
-    <header class="topbar"><span class="logo">마이</span></header>
+    <header class="topbar"><span class="logo">내정보</span></header>
     <main class="view" style="gap: 16px;">
       <div class="card" style="grid-template-columns: auto 1fr; align-items: center; gap: 14px;">
         <span class="seat" style="width: 64px; height: 64px; margin: 0; border: 0; background: var(--blue-50);"><img src="assets/icons/bear.png" alt=""></span>
         <span><b style="font-size: 20px;">단국곰</b><br><span class="sub" id="meSub">죽전캠퍼스 SW융합대학 3학년</span></span>
         <span class="tag" id="schoolBadge" style="grid-column: 1 / -1; justify-self: start;"></span>
       </div>
-      <a class="card sec-head" href="?mode=demo#home" data-mode-link><span><b data-mode-name>로컬 모드</b><small class="sub" style="display: block;" data-mode-note>이 브라우저에 저장한 작업</small></span><span class="tag blue" data-mode-action>시연 모드 열기</span></a>
       <div class="card mine" style="gap: 22px;">
         <div class="field"><span>관심 분야</span><div class="chips wrap" id="meCats" role="group" aria-label="관심 분야"></div></div>
         <div class="field"><span>할 수 있는 역할</span><div class="chips wrap" id="meRoles" role="group" aria-label="할 수 있는 역할"></div></div>
@@ -767,14 +763,15 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
           <div style="display: flex; gap: 8px;"><input class="input" id="kwInput" maxlength="15" placeholder="예: 해커톤, 토익" style="flex: 1;"><button class="btn" style="height: 52px; padding: 0 22px;" type="submit">추가</button></div>
           <div class="chips wrap" id="kwList"></div>
         </form>
-        <label class="field"><span>앱 언어</span><select class="select" data-site-language><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option></select></label>
+        <label class="field"><span>앱 언어</span><select class="select" data-site-language><option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option><option value="zh" lang="zh">中文</option><option value="ja" lang="ja">日本語</option><option value="vi" lang="vi">Tiếng Việt</option></select></label>
       </div>
       <div class="card" style="gap: 4px;">
+        <a class="sec-head" href="#myposts" style="height: 48px;"><span style="font-weight: 600;">내가 쓴 글</span></a>
         <a class="sec-head" href="#applications" style="height: 48px;"><span style="font-weight: 600;">지원 현황</span></a>
         <a class="sec-head" href="#alerts" style="height: 48px;"><span style="font-weight: 600;">알림</span></a>
         <a class="sec-head" href="#step-1" style="height: 48px;"><span style="font-weight: 600;">관심 분야 다시 고르기</span><span class="sub">온보딩</span></a>
       </div>
-      <button class="btn line sm" id="resetDemo" type="button" hidden>시연 데이터 초기화</button>
+      <button class="btn line sm" id="resetDemo" type="button">시연 데이터 초기화</button>
     </main>
   </section>
 
@@ -794,12 +791,13 @@ body.white .chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
     <a href="#list" data-tab="list"><img src="assets/icons/handshake.png" alt="">모집</a>
     <a href="#write" class="plus-tab" aria-label="모집글 쓰기"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></a>
     <a href="#team" data-tab="team"><img src="assets/icons/team.png" alt="">내 팀</a>
-    <a href="#me" data-tab="me"><img src="assets/icons/me.png" alt="">마이</a>
+    <a href="#me" data-tab="me"><img src="assets/icons/me.png" alt="">내정보</a>
   </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/translations.js"></script>
+<script src="assets/translations-more.js"></script>
 <script src="assets/local-workspace.js"></script>
 <script>
 {
@@ -824,16 +822,20 @@ const store = {
     for (const key of Object.keys(localStorage)) if (key.startsWith('moyeo.' + prefix)) localStorage.removeItem(key);
   },
 };
-const isDemo = new URLSearchParams(location.search).get('mode') === 'demo';
-const workspace = createLocalWorkspace(store, isDemo);
+const workspace = createLocalWorkspace(store);
 const preference = (key) => `${workspace.scope}.${key}`;
 function preferenceValue(key, fallback) {
-  return store.get(preference(key), isDemo && !workspace.data.reset ? store.get(key, fallback) : fallback);
+  return store.get(preference(key), !workspace.data.reset ? store.get(key, fallback) : fallback);
 }
 
-let siteLanguage = store.get('siteLanguage', 'ko') === 'en' ? 'en' : 'ko';
-const tr = (ko, en) => siteLanguage === 'en' ? en : ko;
-const t = (ko) => tr(ko, Object.hasOwn(ENGLISH, ko) ? ENGLISH[ko] : ko);
+const SITE_LANGUAGES = ['ko', 'en', 'zh', 'ja', 'vi'];
+let siteLanguage = SITE_LANGUAGES.includes(store.get('siteLanguage', 'ko')) ? store.get('siteLanguage', 'ko') : 'ko';
+const tr = (ko, en) => siteLanguage === 'ko' ? ko : en;
+const t = (ko) => {
+  if (siteLanguage === 'ko') return ko;
+  const dict = siteLanguage === 'en' ? ENGLISH : MORE_LANGUAGES[siteLanguage]?.strings || {};
+  return Object.hasOwn(dict, ko) ? dict[ko] : Object.hasOwn(ENGLISH, ko) ? ENGLISH[ko] : ko;
+};
 const eh = (ko) => esc(t(ko));
 
 // Translate the original page copy in place, leaving form values and generated content alone.
@@ -859,7 +861,7 @@ function translatePage() {
     if (node.isConnected) node.data = original.replace(original.trim(), t(original.trim()));
   }
   for (const [el, attr, original] of staticAttrs) el.setAttribute(attr, t(original));
-  for (const [el, original] of staticMarkup) el.innerHTML = tr(original, ENGLISH_MARKUP[el.dataset.i18nHtml]);
+  for (const [el, original] of staticMarkup) el.innerHTML = siteLanguage === 'ko' ? original : (siteLanguage === 'en' ? ENGLISH_MARKUP : MORE_LANGUAGES[siteLanguage]?.markup || ENGLISH_MARKUP)[el.dataset.i18nHtml];
   for (const select of $$('[data-site-language]')) select.value = siteLanguage;
   $('#bell').setAttribute('aria-label', t($('#bellDot').hidden ? '알림' : '알림, 새 알림 있음'));
   $('#recBtn').setAttribute('aria-label', t($('#recBtn').getAttribute('aria-pressed') === 'true' ? '녹음 끝내기' : '회의 녹음 시작'));
@@ -935,12 +937,12 @@ const notices = [
   { title: '겨울방학 SW 해커톤 참가팀 모집', org: '예시 공지', due: '12월 12일', date: [2026, 11, 12] },
   { title: '외국인 유학생 버디 프로그램 참가자 모집', org: '예시 공지', due: '12월 19일', date: [2026, 11, 19] },
   { title: '2027-1 학습공동체 참여 팀 모집', org: '예시 공지', due: '2월 20일', date: [2027, 1, 20] },
-].filter((notice) => isDemo || notice.real);
+];
 
 function syncWorkspace() {
   const data = workspace.data;
   const previousTeams = new Map(teams.map((team) => [team.id, team]));
-  teams = [...(isDemo ? sampleTeams : []), ...data.teams].filter((team) => !data.hiddenTeams.includes(team.id)).map((team) => {
+  teams = [...sampleTeams, ...data.teams].filter((team) => !data.hiddenTeams.includes(team.id)).map((team) => {
     const previous = previousTeams.get(team.id);
     if (previous) { previous.members = team.members; return previous; }
     return {
@@ -948,7 +950,7 @@ function syncWorkspace() {
       state: workspace.teamState(team.id, { todos: team.todos, vote: null, minutes: null, checked: team.checklist.map((item) => item.done) }),
     };
   });
-  posts = [...data.posts.filter((post) => !post.deleted), ...(isDemo ? samplePosts : [])].map((post) => {
+  posts = [...data.posts.filter((post) => !post.deleted), ...samplePosts].map((post) => {
     const accepted = data.applications.filter((item) => item.postId === post.id && item.status === 'accepted');
     return { ...post, body: { ...post.body }, roles: post.roles.map((role, i) => accepted.some((item) => item.roleIndex === i) ? [role[0], 'filled', 'student'] : role) };
   });
@@ -1130,12 +1132,15 @@ const applicationFor = (post) => workspace.data.applications.find((item) => item
 const deadlineSort = (p) => p.dueISO || (p.due.includes('/') ? '2026-' + p.due.split('/').map((x) => x.padStart(2, '0')).join('-') : '9999');
 function renderList() {
   const showingApplications = location.hash === '#applications';
-  const selectedTab = showingApplications ? 'applied' : tab;
+  const showingMine = location.hash === '#myposts';
+  const selectedTab = showingApplications ? 'applied' : showingMine ? 'mine' : tab;
   let list = posts;
   if (selectedTab === 'type') list = posts.filter((p) => p.type === typeF);
   if (selectedTab === 'like') list = posts.filter((p) => liked.includes(p.id));
   if (selectedTab === 'mine') list = posts.filter((p) => p.own);
-  $('#listFilters').hidden = showingApplications;
+  $('#listFilters').hidden = showingApplications || showingMine;
+  $('#utabs').hidden = showingMine;
+  $('[data-view="list"] .topbar .logo').textContent = t(showingMine ? '내가 쓴 글' : '모집');
   if (showingApplications) {
     list = posts.filter(applicationFor).sort((a, b) => (applicationFor(b).appliedAt || 0) - (applicationFor(a).appliedAt || 0));
   } else {
@@ -1161,7 +1166,7 @@ $('#utabs').addEventListener('click', (e) => {
   const b = e.target.closest('.utab'); if (!b) return;
   if (b.dataset.t === 'applied') { location.hash = '#applications'; return; }
   tab = b.dataset.t;
-  if (location.hash === '#applications') location.hash = '#list';
+  if (location.hash === '#applications' || location.hash === '#myposts') location.hash = '#list';
   else renderList();
 });
 $('#browsePosts').addEventListener('click', () => { tab = 'all'; });
@@ -1212,8 +1217,8 @@ function renderApplicationStatus() {
   if ([...$('#applyRole').options].some((option) => option.value === previousRole)) $('#applyRole').value = previousRole;
   $('#applyStatus').hidden = !application;
   $('#applyForm').hidden = cur.own || !isRecruiting(cur) || pending || application?.status === 'accepted';
-  $('#postBack').href = application ? '#applications' : '#list';
-  $('#demoDecision').hidden = !isDemo || !pending;
+  $('#postBack').href = cur.own ? '#myposts' : application ? '#applications' : '#list';
+  $('#demoDecision').hidden = !pending;
   $('#withdrawApplication').hidden = !pending;
   const room = teams.find((team) => team.id === application?.teamId);
   $('#applicationTeam').hidden = !room;
@@ -1253,7 +1258,7 @@ $('#withdrawApplication').addEventListener('click', () => {
 $('#demoDecision').addEventListener('click', (e) => {
   const status = e.target.closest('[data-demo-decision]')?.dataset.demoDecision;
   const id = applicationFor(cur)?.id;
-  if (isDemo && status && id) decideApplication(id, status);
+  if (status && id) decideApplication(id, status);
 });
 function saveWorkspace(edit) {
   if (!workspace.change(edit)) { toast('변경사항을 저장하지 못했어요.'); return false; }
@@ -1270,26 +1275,25 @@ function decideApplication(id, status) {
     const item = data.applications.find((candidate) => candidate.id === id && candidate.postId === post.id);
     if (item?.status !== 'pending') return false;
     if (item.direction === 'incoming' && (!post.own || status === 'withdrawn')) return false;
-    if (item.direction === 'outgoing' && status !== 'withdrawn' && !isDemo) return false;
     if (status === 'accepted') {
       const taken = (i) => data.applications.some((candidate) => candidate.postId === post.id && candidate.status === 'accepted' && candidate.roleIndex === i);
       const roleIndex = item.roleIndex ?? post.roles.findIndex(([, state], i) => state === 'open' && !taken(i));
       if (roleIndex < 0 || taken(roleIndex)) return false;
       item.roleIndex = roleIndex;
-      const sampleTeam = isDemo && item.direction === 'outgoing' && post.id <= 2 && sampleTeams.find((team) => team.id === post.id);
+      const sampleTeam = item.direction === 'outgoing' && post.id <= 2 && sampleTeams.find((team) => team.id === post.id);
       if (sampleTeam) item.teamId = sampleTeam.id;
       else {
         let team = data.teams.find((candidate) => candidate.postId === post.id);
         if (!team) {
           team = makeLocalTeam(data, post.title, post.type, post.id);
-          team.sampleName = isDemo && (!post.own || post.sample);
+          team.sampleName = !post.own || post.sample;
         }
         team.members.push(item.direction === 'incoming' ? { name: item.name, icon: 'student' } : { name: '모집 작성자', icon: post.ava });
         item.teamId = team.id;
       }
     }
     item.status = status;
-    if (status !== 'withdrawn') addAlert(data, item.direction === 'incoming' ? '지원자 처리 결과를 저장했어요.' : '지원 결과가 도착했어요.', post.title, `#post-${post.id}`, isDemo && (!post.own || post.sample));
+    if (status !== 'withdrawn') addAlert(data, item.direction === 'incoming' ? '지원자 처리 결과를 저장했어요.' : '지원 결과가 도착했어요.', post.title, `#post-${post.id}`, !post.own || post.sample);
   });
   if (!saved) return;
   renderPost(post.id); renderList(); refreshDeck(); renderHomeTeams(); renderTeamList(); renderAlerts();
@@ -1332,7 +1336,7 @@ $('#deletePost').addEventListener('click', () => {
   })) {
     liked = liked.filter((postId) => postId !== id);
     store.set(preference('liked'), liked); updateLikes();
-    renderAlerts(); tab = 'mine'; location.hash = '#list';
+    renderAlerts(); location.hash = '#myposts';
   }
 });
 
@@ -1341,7 +1345,7 @@ let pending = null, loaded = false;
 const noticeRow = (n, i) => {
   const deadline = dday(n.date);
   const hot = ['D-DAY', 'Due today', 'D-1', 'D-2', 'D-3'].includes(deadline);
-  const due = siteLanguage === 'en' ? `Due ${new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric' }).format(new Date(...n.date))}` : `${n.due} 마감`;
+  const due = siteLanguage === 'ko' ? `${n.due} 마감` : `${t('마감일')} ${new Intl.DateTimeFormat(siteLanguage, { month: 'long', day: 'numeric' }).format(new Date(...n.date))}`;
   return `<li class="rowi"><div class="meta"><span class="dd${hot ? ' hot' : ''}">${esc(deadline)}</span><span>${esc(due)}</span>${n.real ? '' : `<span class="tag">${eh('예시')}</span>`}</div><p class="ttl">${eh(n.title)}</p><p class="sub">${eh(n.org)}</p>
     <div style="display: flex; gap: 8px; margin-top: 6px;"><a class="btn sm" href="#write" data-n="${i}">${eh('이 공모전 팀 찾기')}</a>${n.url ? `<a class="btn line sm" href="${n.url}" target="_blank" rel="noopener">${eh('원문 보기')}</a>` : ''}</div></li>`;
 };
@@ -1396,7 +1400,6 @@ $('#draftBtn').addEventListener('click', () => {
       if (/^\d{4}-\d{2}-\d{2}$/.test(r.due || '')) $('#wDue').value = r.due;
       toast('AI가 공고를 읽고 초안을 잡았어요. 고쳐서 올려 주세요.'); return;
     }
-    if (!isDemo) { toast('AI 연결을 사용할 수 없어요. 직접 작성하거나 시연 모드를 열어 주세요.'); return; }
     set('wTitle', t('CTL 역량공모전 같이 나갈 디자인, 영상 팀원 구해요'));
     set('wBody', t('「AI로 바꾸는 단국 라이프」 공모전에 팀 부문으로 나가요.\n제출물이 작동하는 웹과 60~90초 숏폼이라 화면 디자인과 영상 편집을 맡아 줄 분을 찾아요.\n마감은 12월 6일, 본선은 12월 22일이에요.'));
     pick(['디자인', '영상']); $('#wDue').value = '2026-12-06'; toast('AI 서버에 연결하지 못해 예시 초안을 넣었어요.');
@@ -1474,7 +1477,7 @@ function renderTeamList() {
       <svg class="team-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
     </a></li>`;
   }).join('');
-  const hidden = [...(isDemo ? sampleTeams : []), ...workspace.data.teams].filter((team) => workspace.data.hiddenTeams.includes(team.id));
+  const hidden = [...sampleTeams, ...workspace.data.teams].filter((team) => workspace.data.hiddenTeams.includes(team.id));
   $('#hiddenTeams').hidden = hidden.length === 0;
   $('#hiddenTeamList').innerHTML = hidden.map((team) => `<div class="sec-head"><b>${esc(teamText(team, team.name))}</b><button type="button" class="btn line sm" data-restore-team="${team.id}">${eh('팀 복원')}</button></div>`).join('');
 }
@@ -1572,7 +1575,6 @@ function renderMinutes(team) {
   $('#mSum').textContent = minutes ? (team.state.minutes && !minutes.sample ? minutes.summary : t(minutes.summary)) : t('아직 저장한 회의록이 없어요.');
   $('#mDec').innerHTML = (minutes?.decisions || []).map((decision) => `<li>${team.state.minutes && !minutes.sample ? esc(decision) : eh(decision)}</li>`).join('');
   renderMinutesHistory(team);
-  $('#loadExampleMinutes').hidden = !isDemo;
 }
 function renderMinutesHistory(team) {
   const history = team.state.history || [];
@@ -1712,7 +1714,6 @@ function renderTeamLink(team) {
   $('#teamChatLink').hidden = !href;
   if (href) $('#teamChatLink').href = href;
   else $('#teamChatLink').removeAttribute('href');
-  $('#demoChat').hidden = !isDemo;
 }
 $('#teamLinkForm').addEventListener('submit', (e) => {
   e.preventDefault(); if (!activeTeam) return;
@@ -1755,7 +1756,7 @@ $('#minutesForm').addEventListener('submit', (e) => {
   $('#minutesEditor').open = false; renderMinutes(activeTeam); toast('회의록을 저장했어요.');
 });
 $('#loadExampleMinutes').addEventListener('click', () => {
-  if (!isDemo || !activeTeam) return;
+  if (!activeTeam) return;
   const example = activeTeam.minutes || { summary: '다음 모임 전에 각자 맡은 일을 확인하기로 했어요.', decisions: ['일정을 팀 공간에 기록하기'] };
   const note = { ...example, createdAt: Date.now(), sample: true };
   if (storeMinutes(activeTeam, note, true)) { renderMinutes(activeTeam); toast('시연용 회의록을 불러왔어요.'); }
@@ -1837,13 +1838,11 @@ function renderMood(team) {
   $$('#moodForm [data-single]').forEach((group, i) => {
     $$('button', group).forEach((button, j) => button.setAttribute('aria-pressed', String(response?.[i] === j + 1)));
   });
-  const example = isDemo ? [[1, 1], [2, 1]] : [];
+  const example = [[1, 1], [2, 1]];
   const responses = response ? [...example, response] : example;
   if (!responses.length) { $('#moodResult').textContent = t('아직 저장한 응답이 없어요.'); return; }
   const average = (i) => (responses.reduce((sum, row) => sum + row[i], 0) / responses.length).toFixed(1);
-  $('#moodResult').textContent = isDemo
-    ? tr(`시연 평균 · 분량 ${average(0)}/3 · 피로 ${average(1)}/3`, `Demo averages · Workload ${average(0)}/3 · Fatigue ${average(1)}/3`)
-    : tr(`내 응답 · 분량 ${response[0]}/3 · 피로 ${response[1]}/3`, `My response · Workload ${response[0]}/3 · Fatigue ${response[1]}/3`);
+  $('#moodResult').textContent = tr(`시연 평균 · 분량 ${average(0)}/3 · 피로 ${average(1)}/3`, `Demo averages · Workload ${average(0)}/3 · Fatigue ${average(1)}/3`);
 }
 $('#moodForm').addEventListener('submit', (e) => {
   e.preventDefault(); if (!activeTeam) return;
@@ -1854,18 +1853,8 @@ $('#moodForm').addEventListener('submit', (e) => {
 
 /* me, alerts */
 function renderMode() {
-  $$('[data-mode-link]').forEach((link) => {
-    link.href = isDemo ? `${location.pathname}#home` : '?mode=demo#home';
-    $('[data-mode-name]', link).textContent = t(isDemo ? '시연 모드' : '로컬 모드');
-    $('[data-mode-note]', link).textContent = t(isDemo ? '예시 데이터로 기능을 확인하는 공간' : '이 브라우저에 저장한 작업');
-    $('[data-mode-action]', link).textContent = t(isDemo ? '로컬 모드로 돌아가기' : '시연 모드 열기');
-  });
-  $('#schoolBadge').textContent = t(isDemo ? '학교 메일 인증 예시' : '학교 메일 인증 미연동');
-  $('#schoolBadge').classList.toggle('green', isDemo);
-  $('#carousel .ncard.alt').hidden = !isDemo;
-  $('#dots').hidden = !isDemo;
-  $('#resetDemo').hidden = !isDemo;
-  $('#demoShortcuts').hidden = !isDemo;
+  $('#schoolBadge').textContent = t('학교 메일 인증 예시');
+  $('#schoolBadge').classList.add('green');
   $('#demoIncomingLink').hidden = !posts.some((post) => post.id === 6);
   const selectedType = $('#teamType').value;
   $('#teamType').innerHTML = Object.keys(TYPE_ICON).map((type) => `<option value="${esc(type)}">${eh(type)}</option>`).join('');
@@ -1873,7 +1862,7 @@ function renderMode() {
 }
 function renderKeywords() {
   $('#kwList').innerHTML = workspace.data.keywords.map((keyword, i) => {
-    const label = isDemo && keyword === '공모전' ? t(keyword) : keyword;
+    const label = keyword === '공모전' ? t(keyword) : keyword;
     return `<button type="button" class="tag blue" data-keyword="${i}" aria-label="${esc(tr(`${label} 삭제`, `Remove ${label}`))}">${esc(label)} ×</button>`;
   }).join('');
 }
@@ -1908,8 +1897,8 @@ $('#alertList').addEventListener('click', (e) => {
   if (saveWorkspace((data) => { const item = data.alerts.find((alert) => alert.id === id); if (item) item.read = true; })) renderAlerts();
 });
 $('#resetDemo').addEventListener('click', () => {
-  if (!isDemo || !window.confirm(t('이 브라우저의 시연 기록을 초기화할까요?'))) return;
-  if (workspace.resetDemo()) { history.replaceState(null, '', '?mode=demo#home'); location.reload(); }
+  if (!window.confirm(t('이 브라우저의 시연 기록을 초기화할까요?'))) return;
+  if (workspace.resetDemo()) { history.replaceState(null, '', '#home'); location.reload(); }
   else toast('변경사항을 저장하지 못했어요.');
 });
 
@@ -1934,17 +1923,17 @@ function route() {
     }
   }
   if (name === 'teamroom') name = 'team';
-  const view = nextTeam ? 'teamroom' : name === 'applications' ? 'list' : name;
+  const view = nextTeam ? 'teamroom' : name === 'applications' || name === 'myposts' ? 'list' : name;
   let el = view === 'step' ? $(`[data-view="step"][data-n="${arg || 1}"]`) : $(`[data-view="${view}"]`);
   if (!el) { name = 'home'; el = $('[data-view="home"]'); }
   $$('[data-view]').forEach((s) => { s.hidden = s !== el; });
   const bare = el.hasAttribute('data-bare');
   document.body.classList.toggle('white', name === 'step' || name === 'done');
   $('#nav').hidden = bare; $('#foot').hidden = name === 'start' || name === 'step'; $('#app').classList.toggle('with-nav', !bare);
-  $$('#nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === el.dataset.nav)); $$('#nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
+  $$('#nav a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.tab === (name === 'myposts' || name === 'applications' ? 'me' : el.dataset.nav))); $$('#nav a[aria-current]').forEach((a) => a.setAttribute('aria-current', 'page'));
   if (name === 'post') renderPost(+arg);
   if (name === 'home') renderMode();
-  if (name === 'list' || name === 'applications') renderList();
+  if (name === 'list' || name === 'applications' || name === 'myposts') renderList();
   if (name === 'team') {
     if (activeTeam) {
       renderTeamRoom(activeTeam);
@@ -1995,7 +1984,7 @@ function renderSiteLanguage() {
   $('#toast').classList.remove('show');
 }
 function changeSiteLanguage(language) {
-  if (language === siteLanguage) return;
+  if (language === siteLanguage || !SITE_LANGUAGES.includes(language)) return;
   siteLanguage = language;
   store.set('siteLanguage', siteLanguage);
   renderSiteLanguage();

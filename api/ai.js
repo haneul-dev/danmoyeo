@@ -1,7 +1,7 @@
 // 단모여 AI 서버 함수 (Vercel). Google Gemini API(무료 등급)를 호출하고, 키는 환경변수 GEMINI_API_KEY에만 둔다.
 const ALLOWED = ['https://haneul-dev.github.io', 'http://localhost', 'http://127.0.0.1'];
 const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-lite-latest';
-const LANGS = { ko: '한국어', en: 'English', vi: 'Tiếng Việt', zh: '简体中文' };
+const LANGS = { ko: '한국어', en: 'English', vi: 'Tiếng Việt', zh: '简体中文', ja: '日本語' };
 const ROLES = ['기획', '개발', '디자인', '영상', '발표', '자료조사'];
 
 const clip = (s, n) => String(s || '').slice(0, n);

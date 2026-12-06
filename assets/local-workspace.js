@@ -1,9 +1,9 @@
-// Each mode has its own records. The prototype only stores them in this browser.
-function createLocalWorkspace(storage, demo) {
-  const scope = demo ? 'demo' : 'local';
+// Demo records for the prototype. They are only stored in this browser.
+function createLocalWorkspace(storage) {
+  const scope = 'demo';
   const key = `workspace.${scope}`;
   const defaults = { posts: [], applications: [], teams: [], hiddenTeams: [], alerts: [], keywords: [] };
-  if (demo) {
+  {
     defaults.posts = [{
       id: 6, type: '프로젝트', title: '캠퍼스 길찾기 프로젝트 팀원 구해요', own: true,
       body: { ko: '교내 이동을 도와주는 지도 앱을 함께 만들어요.', en: 'Help us build a map app for getting around campus.' },
@@ -32,7 +32,6 @@ function createLocalWorkspace(storage, demo) {
     get data() { return data; },
     reload() { data = load(); },
     resetDemo() {
-      if (!demo) return false;
       const clean = { ...structuredClone(defaults), reset: true };
       clean.applications = clean.applications.filter((item) => item.direction === 'incoming');
       if (!storage.set(key, clean)) return false;
@@ -48,7 +47,7 @@ function createLocalWorkspace(storage, demo) {
       return true;
     },
     teamState(id, defaults) {
-      const previous = demo && !data.reset && id < 3 ? storage.get(`team.${id}`, {}) : {};
+      const previous = !data.reset && id < 3 ? storage.get(`team.${id}`, {}) : {};
       return { ...structuredClone(defaults), ...previous, ...storage.get(`team.${scope}.${id}`, {}) };
     },
     saveTeam(id, state) { return storage.set(`team.${scope}.${id}`, state); },
